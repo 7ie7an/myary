@@ -22,6 +22,36 @@ See [COPYING](COPYING) for the full license text. The license applies to this
 project as indicated by the source notices and does not replace the terms of
 third-party components, which retain their own licenses.
 
+## Building and publishing releases
+
+To create a release, update both `versionName` and `versionCode` in
+`build.gradle`, commit the changes, and push a matching version tag (for example,
+`v1.106`). The tag version must match `versionName`; increase `versionCode`
+for each release so Android and Obtainium recognize it as an update. Releases
+must use the same signing key; do not replace the key after distributing an APK.
+
+Pushing a `v*` tag starts the GitHub Actions workflow in
+`.github/workflows/release.yml`. It builds the release APK, signs it, verifies
+the signature, and attaches the APK and its SHA-256 checksum to the GitHub
+Release. Before the first tag release, configure these **Actions repository
+secrets** under **Settings → Secrets and variables → Actions**:
+
+* `MYARY_KEYSTORE_BASE64` – Base64 text of the release keystore
+* `MYARY_KEYSTORE_PASSWORD` – keystore/key password
+* `MYARY_KEY_ALIAS` – `myary`
+
+A release key was generated locally at `$HOME/.android/myary-release.p12`;
+its password is in `$HOME/.android/myary-release-password`. Both files are
+restricted to the local account and are outside the repository. To prepare the
+secret value, run `base64 -w0 "$HOME/.android/myary-release.p12"` and paste the
+output into the `MYARY_KEYSTORE_BASE64` secret. Copy the password file's
+contents into `MYARY_KEYSTORE_PASSWORD`; set `MYARY_KEY_ALIAS` to `myary`.
+**Never commit or publish the keystore or password.** Back them up securely:
+every release must be signed with this same key, and losing it prevents
+existing installations from accepting future updates. Keep a record of the
+signing certificate fingerprint for users to verify releases. For this key,
+the SHA-256 fingerprint is `9C:40:1A:EC:B7:F3:13:9F:5D:E6:B1:37:28:27:58:8E:E3:D6:55:95:DD:80:C0:F0:A2:D3:55:07:C3:A6:18:90`.
+
 ## Maintenance and AI assistance
 
 I am not an experienced Android developer and use AI tools to help maintain
