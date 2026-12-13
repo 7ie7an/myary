@@ -22,8 +22,8 @@
   <string name="nextEntry">Giorno successivo</string>
   <string name="goToDate">Vai alla data</string>
   <string name="addLink">Aggiungi link</string>
-  <string name="search">Cerca…</string>
-  <string name="findAll">Cerca ovunque…</string>
+  <string name="searchEntries">Cerca…</string>
+  <string name="searchCurrent">Cerca nella voce corrente</string>
   <string name="print">Stampa…</string>
   <string name="share">"Condividi…"</string>
   <string name="addTime">Aggiungi orario</string>

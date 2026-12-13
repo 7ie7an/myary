@@ -25,8 +25,8 @@
   <string name="nextEntry">Següent</string>
   <string name="goToDate">Ves a data…</string>
   <string name="addLink">Afegeix un enllaç</string>
-  <string name="search">Cerca…</string>
-  <string name="findAll">Trobeu-ho tot…</string>
+  <string name="searchEntries">Cerca totes les entrades</string>
+  <string name="searchCurrent">Cerca l’entrada actual</string>
   <string name="print">Imprimir…</string>
   <string name="share">"Comparteix…"</string>
   <string name="addTime">Afegiu temps</string>

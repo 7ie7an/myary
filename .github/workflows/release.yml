@@ -43,8 +43,8 @@ jobs:
             exit 1
           fi
 
-      - name: Build release APK
-        run: ./gradlew --no-daemon assembleRelease
+      - name: Run unit tests and build release APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
 
       - name: Sign and verify APK
         env:

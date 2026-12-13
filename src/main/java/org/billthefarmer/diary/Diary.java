@@ -119,6 +119,7 @@ public class Diary extends Activity
     public final static int ADD_MEDIA = 1;
     public final static int EDIT_STYLES = 2;
     public final static int CREATE_BACKUP = 3;
+    public final static int SEARCH_ENTRY = 4;
 
     public final static int REQUEST_READ = 1;
     public final static int REQUEST_WRITE = 2;
@@ -130,8 +131,6 @@ public class Diary extends Activity
     public final static int LARGE_SIZE = 262144;
     public final static int BUFFER_SIZE = 4096;
     public final static int SCALE_RATIO = 128;
-    public final static int FIND_DELAY = 256;
-    public final static int FIND_SIZE = 64;
 
     // Indices for the ViewSwitchers
     public static final int EDIT_TEXT = 0;
@@ -692,8 +691,8 @@ public class Diary extends Activity
         menu.findItem(R.id.index).setVisible(useIndex);
         menu.findItem(R.id.link).setVisible(useIndex);
 
-        // Set up search view
-        searchItem = menu.findItem(R.id.search);
+        // Set up current-entry search view
+        searchItem = menu.findItem(R.id.searchCurrent);
         searchView = (SearchView) searchItem.getActionView();
 
         // Set up search view options and listener
@@ -703,12 +702,6 @@ public class Diary extends Activity
             searchView.setImeOptions(EditorInfo.IME_ACTION_GO);
             searchView.setOnQueryTextListener(new QueryTextListener());
         }
-
-        // Show find all item
-        if (menu.findItem(R.id.search).isActionViewExpanded())
-            menu.findItem(R.id.findAll).setVisible(true);
-        else
-            menu.findItem(R.id.findAll).setVisible(false);
 
         return true;
     }
@@ -734,8 +727,11 @@ public class Diary extends Activity
             index();
         else if (id == R.id.link)
             addIndexLink();
-        else if (id == R.id.findAll)
-            findAll();
+        else if (id == R.id.search)
+        {
+            startActivityForResult(new Intent(this, Search.class), SEARCH_ENTRY);
+            return true;
+        }
         else if (id == R.id.print)
             print();
         else if (id == R.id.share)
@@ -757,9 +753,8 @@ public class Diary extends Activity
         else
             return super.onOptionsItemSelected(item);
 
-        // Close text search
-        if (searchItem.isActionViewExpanded() &&
-                item.getItemId() != R.id.findAll)
+        // Close current-entry search
+        if (searchItem.isActionViewExpanded())
             searchItem.collapseActionView();
 
         return true;
@@ -806,6 +801,14 @@ public class Diary extends Activity
 
         switch (requestCode)
         {
+        case SEARCH_ENTRY:
+            if (data != null && data.hasExtra(Search.RESULT_DATE))
+            {
+                entryStack.push(currEntry);
+                changeDate(data.getLongExtra(Search.RESULT_DATE, 0));
+            }
+            break;
+
         case ADD_MEDIA:
             // Get uri
             Uri uri = data.getData();
@@ -1806,17 +1809,6 @@ public class Diary extends Activity
                              date.get(Calendar.DATE));
         // Show the dialog
         dialog.show();
-    }
-
-    // findAll
-    private void findAll()
-    {
-        // Get search string
-        String search = searchView.getQuery().toString();
-        doFind(search);
-        // Execute find task
-        // FindTask findTask = new FindTask(this);
-        // findTask.execute(search);
     }
 
     // print
@@ -3213,93 +3205,6 @@ public class Diary extends Activity
                                 android.R.string.ok));
                 e.printStackTrace();
             }
-        });
-    }
-
-    // doFind
-    private void doFind(String search)
-    {
-        // Create a list of matches
-        List<String> matches = new ArrayList<>();
-        Pattern pattern =
-            Pattern.compile(search, Pattern.CASE_INSENSITIVE |
-                            Pattern.LITERAL | Pattern.UNICODE_CASE);
-        // Get entry list
-        List<File> entries = new ArrayList<>();
-        listEntries(getHome(), entries);
-
-        DateFormat dateFormat =
-            DateFormat.getDateInstance(DateFormat.MEDIUM);
-        executor.execute(() ->
-        {
-            // Check the entries
-            for (File file : entries)
-            {
-                StringBuilder content = read(file);
-                Matcher matcher = pattern.matcher(content);
-                if (matcher.find())
-                {
-                    int start = content.lastIndexOf("\n", matcher.start()) + 1;
-                    int end = matcher.end();
-                    boolean truncEnd = false;
-                    if (start < end - FIND_SIZE)
-                        start = end - FIND_SIZE;
-                    if (start < 0)
-                        start = 0;
-                    end = content.indexOf("\n", end);
-                    if (end - start > FIND_SIZE)
-                    {
-                        end = start + FIND_SIZE;
-                        truncEnd = true;
-                    }
-                    if (end > content.length())
-                        end = content.length();
-                    String headline = content.substring(start, end);
-                    if (truncEnd)
-                        headline += "…";
-                    matches.add (dateFormat.format(parseTime(file)) +
-                                 "  " + headline);
-                }
-            }
-            textView.post(() ->
-            {
-                // Build dialog
-                AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setTitle(R.string.findAll);
-
-                // If found populate dialog
-                if (!matches.isEmpty())
-                {
-                    final String[] choices = matches.toArray(new String[0]);
-                    builder.setItems(choices, (dialog, which) ->
-                    {
-                        String choice = choices[which];
-                        DateFormat format =
-                            DateFormat.getDateInstance(DateFormat.MEDIUM);
-
-                        // Get the entry chosen
-                        try
-                        {
-                            Date date = format.parse(choice);
-                            Calendar entry = Calendar.getInstance();
-                            entry.setTime(date);
-                            changeDate(entry);
-
-                            // Put the search text back - why it
-                            // disappears I have no idea or why I have to
-                            // do it after a delay
-                            searchView.postDelayed(() ->
-                                searchView.setQuery(search, false),
-                                                   FIND_DELAY);
-                        }
-
-                        catch (Exception e) {}
-                    });
-                }
-
-                builder.setNegativeButton(android.R.string.cancel, null);
-                builder.show();
-            });
         });
     }
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <plurals name="searchResultCount">
+    <item quantity="one">%1$d result found</item>
+    <item quantity="other">%1$d results found</item>
+  </plurals>
+</resources>

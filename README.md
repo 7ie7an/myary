@@ -24,6 +24,49 @@ third-party components, which retain their own licenses.
 
 ## Building and publishing releases
 
+### Build commands
+
+Run these commands from the repository root. The Gradle wrapper downloads and
+uses the project’s configured Gradle version; you need JDK 27 and Android SDK
+platform 35/build-tools 36.0.0 installed.
+
+| Command | What it does |
+| --- | --- |
+| `./gradlew tasks --all` | List available Gradle tasks. |
+| `./gradlew testDebugUnitTest` | Run the automated diary-search unit tests. |
+| `./gradlew test` | Run unit tests for all build variants. |
+| `./gradlew assembleDebug` | Build a debug APK at `build/outputs/apk/debug/myary-debug.apk`. |
+| `./gradlew installDebug` | Build and install the debug app on a connected Android device or emulator. |
+| `./gradlew assembleRelease` | Build an **unsigned** release APK at `build/outputs/apk/release/myary-release-unsigned.apk`. |
+| `./gradlew bundleRelease` | Build a release Android App Bundle (`.aab`). |
+| `./gradlew lintDebug` | Run Android lint checks on the debug variant. |
+| `./gradlew check` | Run the configured verification checks, including tests and lint. |
+| `./gradlew build` | Assemble the app and run the configured verification checks. |
+| `./gradlew clean` | Remove generated build outputs under `build/`. |
+
+To sign a locally built release APK with the Myary release key, use:
+
+```bash
+export MYARY_KEYSTORE_PASSWORD="$(cat "$HOME/.android/myary-release-password")"
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+  --ks "$HOME/.android/myary-release.p12" \
+  --ks-key-alias myary \
+  --ks-pass env:MYARY_KEYSTORE_PASSWORD \
+  --key-pass env:MYARY_KEYSTORE_PASSWORD \
+  --out build/outputs/apk/release/myary-release.apk \
+  build/outputs/apk/release/myary-release-unsigned.apk
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose \
+  build/outputs/apk/release/myary-release.apk
+unset MYARY_KEYSTORE_PASSWORD
+```
+
+The resulting signed APK is `build/outputs/apk/release/myary-release.apk`.
+Keep the keystore and its password private and backed up securely.
+
+GitHub Actions runs `testDebugUnitTest`, `assembleDebug`, and `assembleRelease`
+on pushes and pull requests. A pushed version tag builds, signs, and publishes a
+release APK; see the release steps below.
+
 To create a release, update both `versionName` and `versionCode` in
 `build.gradle`, commit the changes, and push a matching version tag (for example,
 `v1.106`). The tag version must match `versionName`; increase `versionCode`
