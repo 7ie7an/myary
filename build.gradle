@@ -31,8 +31,8 @@ android {
         applicationId "org.tietan.myary"
         minSdk 21
         targetSdk 28
-        versionName "2.0"
-        versionCode 1106
+        versionName "2.1"
+        versionCode 1107
 
         buildConfigField "long", "BUILT", System.currentTimeMillis() + "L"
     }
