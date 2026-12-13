@@ -1,25 +1,79 @@
-# Release on new tags
+# Build, sign, and publish the APK whenever a version tag is pushed.
+name: Release
+
 on:
   push:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: "actions/checkout@v7"
+      - name: Check out source
+        uses: actions/checkout@v7
 
-      - name: Get the tag version
-        id: version
-        run: echo ::set-output name=VERSION::${GITHUB_REF#refs/tags/v}
-
-      - name: Create release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Java 27
+        uses: actions/setup-java@v6
         with:
-          tag_name: ${{ github.ref }}
-          release_name: "Version ${{ steps.version.outputs.VERSION }}"
-          body: "![Icon](data/ic_launcher.svg)"
+          distribution: temurin
+          java-version: '27'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-35 build-tools;36.0.0'
+
+      - name: Check release tag matches app version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          TAG_VERSION="${RELEASE_TAG#v}"
+          APP_VERSION="$(sed -n 's/^[[:space:]]*versionName "\([^"]*\)"/\1/p' build.gradle)"
+          if [ "$TAG_VERSION" != "$APP_VERSION" ]; then
+            echo "Tag version $TAG_VERSION does not match build.gradle versionName $APP_VERSION" >&2
+            exit 1
+          fi
+
+      - name: Build release APK
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Sign and verify APK
+        env:
+          MYARY_KEYSTORE_BASE64: ${{ secrets.MYARY_KEYSTORE_BASE64 }}
+          MYARY_KEYSTORE_PASSWORD: ${{ secrets.MYARY_KEYSTORE_PASSWORD }}
+          MYARY_KEY_ALIAS: ${{ secrets.MYARY_KEY_ALIAS }}
+        run: |
+          if [ -z "$MYARY_KEYSTORE_BASE64" ] || [ -z "$MYARY_KEYSTORE_PASSWORD" ] || [ -z "$MYARY_KEY_ALIAS" ]; then
+            echo "Configure MYARY_KEYSTORE_BASE64, MYARY_KEYSTORE_PASSWORD, and MYARY_KEY_ALIAS repository secrets." >&2
+            exit 1
+          fi
+
+          KEYSTORE="$RUNNER_TEMP/myary-release.p12"
+          APK="build/outputs/apk/release/myary-${GITHUB_REF_NAME}.apk"
+          ANDROID_BUILD_TOOLS="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/36.0.0"
+          printf '%s' "$MYARY_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+
+          "$ANDROID_BUILD_TOOLS/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-key-alias "$MYARY_KEY_ALIAS" \
+            --ks-pass env:MYARY_KEYSTORE_PASSWORD \
+            --key-pass env:MYARY_KEYSTORE_PASSWORD \
+            --out "$APK" \
+            build/outputs/apk/release/myary-release-unsigned.apk
+          "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose "$APK"
+          sha256sum "$APK" > "$APK.sha256"
+          rm -f "$KEYSTORE"
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Myary ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            build/outputs/apk/release/myary-${{ github.ref_name }}.apk
+            build/outputs/apk/release/myary-${{ github.ref_name }}.apk.sha256
