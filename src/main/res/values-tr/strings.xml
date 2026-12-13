@@ -19,7 +19,7 @@
   -->
 
 <resources>
-  <string name="appName">Günlük</string>
+  <string name="appName">Myary</string>
   <string name="today">Bugün</string>
   <string name="prevEntry">Önceki</string>
   <string name="nextEntry">Sonraki</string>

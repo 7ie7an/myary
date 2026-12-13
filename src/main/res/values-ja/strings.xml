@@ -19,7 +19,7 @@
   -->
 
 <resources>
-  <string name="appName">Diary</string>
+  <string name="appName">Myary</string>
   <string name="today">今日</string>
   <string name="prevEntry">前へ</string>
   <string name="nextEntry">次へ</string>
