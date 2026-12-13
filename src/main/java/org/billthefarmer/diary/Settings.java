@@ -48,6 +48,7 @@ public class Settings extends Activity
     public final static String PREF_USE_TEMPLATE = "pref_use_template";
     public final static String PREF_TEMPLATE_PAGE = "pref_template_page";
     public final static String PREF_INDEX_TEMPLATE = "pref_index_template";
+    public final static String PREF_SEARCH_QUERY = "pref_search_query";
 
     // onCreate
     @Override

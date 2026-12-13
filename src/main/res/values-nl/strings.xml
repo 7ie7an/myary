@@ -25,8 +25,8 @@
   <string name="nextEntry">Volgende</string>
   <string name="goToDate">Ga naar datum…</string>
   <string name="addLink">Link toevoegen</string>
-  <string name="search">Zoeken…</string>
-  <string name="findAll">Alles zoeken…</string>
+  <string name="searchEntries">Zoeken…</string>
+  <string name="searchCurrent">Huidig item doorzoeken</string>
   <string name="print">Afdrukken…</string>
   <string name="share">"Delen…"</string>
   <string name="addTime">Voeg tijd toe</string>

@@ -37,8 +37,8 @@ jobs:
         with:
           cache-provider: basic
 
-      - name: Build debug and release APKs
-        run: ./gradlew --no-daemon assembleDebug assembleRelease
+      - name: Run unit tests and build APKs
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease
 
       - name: Sign and verify release APK
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository

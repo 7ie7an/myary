@@ -55,6 +55,8 @@ android {
 }
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
+
     implementation 'org.commonmark:commonmark-ext-yaml-front-matter:0.32.0'
     implementation 'com.github.billthefarmer:CustomCalendarView:v1.06'
     implementation 'com.github.billthefarmer:MarkdownView:v1.12'

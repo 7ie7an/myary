@@ -27,8 +27,13 @@
   <string name="nextEntry">Next</string>
   <string name="goToDate">Go to date…</string>
   <string name="addLink">Add link</string>
-  <string name="search">Search…</string>
-  <string name="findAll">Find all…</string>
+  <string name="searchEntries">Search all entries</string>
+  <string name="searchCurrent">Search current entry</string>
+  <string name="searchHint">Search all diary entries</string>
+  <string name="searchPermissionRequired">Allow file access to search diary entries</string>
+  <string name="searchPrompt">Enter text to search all entries</string>
+  <string name="searching">Searching…</string>
+  <string name="noSearchResults">No matching entries</string>
   <string name="print">Print…</string>
   <string name="share">Share…</string>
   <string name="addTime">Add time</string>

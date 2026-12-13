@@ -25,8 +25,8 @@
   <string name="nextEntry">Nächster</string>
   <string name="goToDate">Gehe zu Datum…</string>
   <string name="addLink">Link hinzufügen</string>
-  <string name="search">Suchen…</string>
-  <string name="findAll">Finde alle…</string>
+  <string name="searchEntries">Alle Einträge durchsuchen</string>
+  <string name="searchCurrent">Aktuellen Eintrag durchsuchen</string>
   <string name="print">Drucken…</string>
   <string name="share">"Teilen…"</string>
   <string name="addTime">Zeit hinzufügen</string>

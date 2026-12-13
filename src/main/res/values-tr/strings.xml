@@ -25,8 +25,8 @@
   <string name="nextEntry">Sonraki</string>
   <string name="goToDate">Tarihe git…</string>
   <string name="addLink">Bağlantı ekle</string>
-  <string name="search">Ara…</string>
-  <string name="findAll">Tümünü bul…</string>
+  <string name="searchEntries">Ara…</string>
+  <string name="searchCurrent">Geçerli girdide ara</string>
   <string name="print">Yazdır…</string>
   <string name="share">Paylaş…</string>
   <string name="addTime">Zaman ekle</string>
