@@ -5,7 +5,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.2'
+        classpath 'com.android.tools.build:gradle:9.5.3'
     }
 }
 
@@ -24,13 +24,13 @@ allprojects {
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 35
+    compileSdk 35
     namespace = "org.billthefarmer.diary"
 
     defaultConfig {
         applicationId "org.tietan.myary"
-        minSdkVersion 21
-        targetSdkVersion 28
+        minSdk 21
+        targetSdk 28
         versionName "1.105"
         versionCode 1105
 
@@ -46,10 +46,10 @@ android {
         buildConfig = true
     }
 
-    lintOptions {
-    	disable 'ScopedStorage', 'NonConstantResourceId', 'AndroidGradlePluginVersion',
-	'GradleDependency', 'SwitchIntDef', 'SetJavaScriptEnabled',
-	'ExpiredTargetSdkVersion', 'ContentDescription'
+    lint {
+        disable += ['ScopedStorage', 'NonConstantResourceId', 'AndroidGradlePluginVersion',
+                    'GradleDependency', 'SwitchIntDef', 'SetJavaScriptEnabled',
+                    'ExpiredTargetSdkVersion', 'ContentDescription']
         // abortOnError false
     }
 }

@@ -717,65 +717,45 @@ public class Diary extends Activity
     @Override
     public boolean onOptionsItemSelected(MenuItem item)
     {
-        switch (item.getItemId())
-        {
-        case android.R.id.home:
+        int id = item.getItemId();
+        if (id == android.R.id.home)
             onBackPressed();
-            break;
-        case R.id.cancel:
+        else if (id == R.id.cancel)
             cancel();
-            break;
-        case R.id.prevEntry:
+        else if (id == R.id.prevEntry)
             prevEntry();
-            break;
-        case R.id.nextEntry:
+        else if (id == R.id.nextEntry)
             nextEntry();
-            break;
-        case R.id.today:
+        else if (id == R.id.today)
             today();
-            break;
-        case R.id.goToDate:
+        else if (id == R.id.goToDate)
             goToDate(currEntry);
-            break;
-        case R.id.index:
+        else if (id == R.id.index)
             index();
-            break;
-        case R.id.link:
+        else if (id == R.id.link)
             addIndexLink();
-            break;
-        case R.id.findAll:
+        else if (id == R.id.findAll)
             findAll();
-            break;
-        case R.id.print:
+        else if (id == R.id.print)
             print();
-            break;
-        case R.id.share:
+        else if (id == R.id.share)
             share();
-            break;
-        case R.id.addTime:
+        else if (id == R.id.addTime)
             addTime();
-            break;
-        case R.id.addEvents:
+        else if (id == R.id.addEvents)
             addEvents();
-            break;
-        case R.id.addMedia:
+        else if (id == R.id.addMedia)
             addMedia();
-            break;
-        case R.id.editStyles:
+        else if (id == R.id.editStyles)
             editStyles();
-            break;
-        case R.id.editScript:
+        else if (id == R.id.editScript)
             editScript();
-            break;
-        case R.id.backup:
+        else if (id == R.id.backup)
             backup();
-            break;
-        case R.id.settings:
+        else if (id == R.id.settings)
             settings();
-            break;
-        default:
+        else
             return super.onOptionsItemSelected(item);
-        }
 
         // Close text search
         if (searchItem.isActionViewExpanded() &&
