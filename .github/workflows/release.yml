@@ -27,6 +27,11 @@ jobs:
         with:
           packages: 'platforms;android-35 build-tools;36.0.0'
 
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
       - name: Check release tag matches app version
         env:
           RELEASE_TAG: ${{ github.ref_name }}
