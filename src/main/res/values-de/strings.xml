@@ -53,6 +53,8 @@
   <string name="pref_markdown_summ">
     Nutze Markdown zur Textformatierung
   </string>
+  <string name="editor">Editor</string>
+  <string name="pref_font_size">Schriftgröße</string>
   <string name="selection">Auswahl</string>
   <string name="pref_extended">Erweiterte Auswahl verwenden </string>
   <string name="pref_extended_summ">

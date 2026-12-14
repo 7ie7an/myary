@@ -53,6 +53,8 @@
   <string name="pref_markdown_summ">
     Korzystaj z markdown do formatowania wejścia
   </string>
+  <string name="editor">Edytor</string>
+  <string name="pref_font_size">Rozmiar czcionki</string>
   <string name="selection">Selekcja</string>
   <string name="pref_extended">Korzystanie z rozszerzonego zaznaczenia</string>
   <string name="pref_extended_summ">

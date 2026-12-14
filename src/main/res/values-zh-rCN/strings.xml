@@ -53,6 +53,8 @@
   <string name="pref_markdown_summ">
     条目使用 markdown 格式
   </string>
+  <string name="editor">编辑器</string>
+  <string name="pref_font_size">字体大小</string>
   <string name="selection">选择</string>
   <string name="pref_extended">使用扩展选择</string>
   <string name="pref_extended_summ">

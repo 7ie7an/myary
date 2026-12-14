@@ -50,6 +50,19 @@
 
   </PreferenceCategory>
 
+<PreferenceCategory
+      android:key="pref_editor_category"
+      android:title="@string/editor">
+
+    <EditTextPreference
+        android:defaultValue="18"
+        android:key="pref_editor_font_size"
+        android:persistent="true"
+        android:inputType="numberDecimal"
+        android:title="@string/pref_font_size" />
+
+  </PreferenceCategory>
+
   <PreferenceCategory
       android:key="pref_selection_category"
       android:title="@string/selection">

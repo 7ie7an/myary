@@ -53,6 +53,8 @@
   <string name="pref_markdown_summ">
     Girdileri biçimlendirmek için markdown kullanın
   </string>
+  <string name="editor">Düzenleyici</string>
+  <string name="pref_font_size">Yazı tipi boyutu</string>
   <string name="selection">Seleksiyon</string>
   <string name="pref_extended">Genişletilmiş seçimi kullan</string>
   <string name="pref_extended_summ">

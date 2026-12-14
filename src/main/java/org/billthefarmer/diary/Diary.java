@@ -103,6 +103,7 @@ import java.util.zip.ZipOutputStream;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ExecutorService;
+import android.util.TypedValue;
 
 import org.billthefarmer.markdown.MarkdownView;
 import org.billthefarmer.view.CustomCalendarDialog;
@@ -600,6 +601,8 @@ public class Diary extends Activity
 
         // Get preferences
         getPreferences();
+
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Settings.getEditorFontSize(this));
 
         // Recreate
         if (last != theme && Build.VERSION.SDK_INT != Build.VERSION_CODES.M)

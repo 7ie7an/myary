@@ -49,6 +49,7 @@ public class SettingsFragment extends android.preference.PreferenceFragment
 
         // Load the preferences from an XML resource
         addPreferencesFromResource(R.xml.preferences);
+        updateEditorFontSizeSummary();
 
         SharedPreferences preferences =
             PreferenceManager.getDefaultSharedPreferences(getActivity());
@@ -140,6 +141,19 @@ public class SettingsFragment extends android.preference.PreferenceFragment
         return result;
     }
 
+    private void updateEditorFontSizeSummary()
+        {
+            Preference preference =
+                findPreference(Settings.PREF_EDITOR_FONT_SIZE);
+
+            if (preference != null)
+            {
+                String size = java.text.NumberFormat.getNumberInstance()
+                    .format(Settings.getEditorFontSize(getActivity()));
+                preference.setSummary(size + " sp");
+            }
+        }
+
     // On shared preference changed
     @Override
     public void onSharedPreferenceChanged(SharedPreferences preferences,
@@ -156,6 +170,10 @@ public class SettingsFragment extends android.preference.PreferenceFragment
 
             // Set folder in text view
             folder.setSummary(folder.getText());
+        }
+        if (key.equals(Settings.PREF_EDITOR_FONT_SIZE))
+        {
+            updateEditorFontSizeSummary();
         }
 
         if (key.equals(Settings.PREF_INDEX_PAGE))
