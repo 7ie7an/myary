@@ -171,7 +171,7 @@ public class SettingsFragment extends android.preference.PreferenceFragment
             // Set folder in text view
             folder.setSummary(folder.getText());
         }
-        if (key.equals(Settings.PREF_FOLDER))
+        if (key.equals(Settings.PREF_EDITOR_FONT_SIZE))
         {
             updateEditorFontSizeSummary();
         }
