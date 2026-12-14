@@ -40,6 +40,7 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.util.TypedValue;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -110,6 +111,8 @@ public class Editor extends Activity
         getActionBar().setDisplayHomeAsUpEnabled(true);
 
         textView = findViewById(R.id.text);
+
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Settings.getEditorFontSize(this));
 
         Intent intent = getIntent();
         uri = intent.getData();

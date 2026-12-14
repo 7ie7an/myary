@@ -28,6 +28,7 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.content.Context;
 import android.preference.PreferenceManager;
 import android.view.MenuItem;
 
@@ -49,6 +50,32 @@ public class Settings extends Activity
     public final static String PREF_TEMPLATE_PAGE = "pref_template_page";
     public final static String PREF_INDEX_TEMPLATE = "pref_index_template";
     public final static String PREF_SEARCH_QUERY = "pref_search_query";
+    public final static String PREF_EDITOR_FONT_SIZE = "pref_editor_font_size";
+
+
+    public static float getEditorFontSize(Context context)
+        {
+            final float defaultSize = 18f;
+
+            String value = PreferenceManager.getDefaultSharedPreferences(context)
+                .getString(PREF_EDITOR_FONT_SIZE, "18");
+
+            try
+            {
+                float size = Float.parseFloat(value.trim());
+
+                // Accept sizes from 8 to 48 sp.
+                if (!Float.isNaN(size) && !Float.isInfinite(size) &&
+                    size >= 8f && size <= 48f)
+                    return size;
+            }
+            catch (NumberFormatException e)
+            {
+                // Use the default below if the saved value is not a number.
+            }
+
+            return defaultSize;
+        }
 
     // onCreate
     @Override

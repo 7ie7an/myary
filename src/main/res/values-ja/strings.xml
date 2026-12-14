@@ -53,6 +53,8 @@
   <string name="pref_markdown_summ">
     書式項目に使用記法
   </string>
+  <string name="editor">エディター</string>
+  <string name="pref_font_size">フォントサイズ</string>
   <string name="selection">選定</string>
   <string name="pref_extended">拡張選択を使用</string>
   <string name="pref_extended_summ">
